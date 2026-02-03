@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  position: relative;
+  max-width: 420px;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.2s ease;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #eee;
+  position: relative;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ff4d6d;
+}
+
+/* FLOATING HEARTS */
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-350px) scale(1.5); opacity: 0; }
+}
+
+.heart {
+  position: fixed;
+  bottom: 30px;
+  animation: floatUp 2.5s ease-out forwards;
+  pointer-events: none;
+}
+
+/* CONFETTI */
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+.confetti {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall 3s linear forwards;
+}
+
+/* SHAKE */
+@keyframes shake {
+  0% { transform: translate(0); }
+  25% { transform: translate(4px, 4px); }
+  50% { transform: translate(-4px, -4px); }
+  75% { transform: translate(4px, -4px); }
+  100% { transform: translate(0); }
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+.photo {
+  width: 500px;          /* bigger image */
+  max-width: 90%;        /* prevents overflow on small screens */
+  border-radius: 18px;
+  margin: 20px auto 0 auto;
+  display: none;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>💖 Will you be my Valentine Miss Nandini Nishant Makwana? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <p id="message"></p>
+
+  <!-- CHANGE img.jpg TO YOUR IMAGE FILE NAME -->
+  <img src="img.jpeg" class="photo" id="photo">
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const card = document.getElementById("card");
+const photo = document.getElementById("photo");
+
+let noCount = 0;
+
+// YES BUTTON 💥❤️
+yesBtn.addEventListener("click", () => {
+  message.innerHTML = 
+    "YAYYY 💕🥰 Thank you so much for saying YES Laado. " +
+    "Also, Thank you so much for always taking care of me and forgiving my stupid mistakes. " +
+    "I promise that I’ll make this your best Valentine ever. " +
+    "I love you so much Panda 🐼❤️ I can’t wait to explore new adventures with you, my sweet princess.";
+
+  card.classList.add("shake");
+  photo.style.display = "block";
+
+  setTimeout(() => card.classList.remove("shake"), 400);
+
+  for (let i = 0; i < 40; i++) createHeart();
+  for (let i = 0; i < 30; i++) createConfetti();
+});
+
+// HEARTS
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💖","💘","💕"][Math.floor(Math.random() * 4)];
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.fontSize = Math.random() * 25 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 2500);
+}
+
+// CONFETTI
+function createConfetti() {
+  const conf = document.createElement("div");
+  conf.className = "confetti";
+  conf.innerHTML = "💗";
+  conf.style.left = Math.random() * window.innerWidth + "px";
+  document.body.appendChild(conf);
+  setTimeout(() => conf.remove(), 3000);
+}
+
+// NO BUTTON CHAOS 😏
+noBtn.addEventListener("mouseover", () => {
+  noCount++;
+
+  const scale = Math.max(0.3, 1 - noCount * 0.12);
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+
+  noBtn.style.transform = `scale(${scale}) translate(${x}px, ${y}px)`;
+
+  const texts = ["No 🙈", "Are you sure?", "Think again 😢", "Please 🥺", "OK OK 😭"];
+  noBtn.innerText = texts[Math.min(noCount, texts.length - 1)];
+
+  if (scale <= 0.35) {
+    noBtn.style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>
